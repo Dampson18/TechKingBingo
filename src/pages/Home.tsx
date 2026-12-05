@@ -57,22 +57,11 @@ const reasons = [
 
 const projects = [
   {
-    name: "Business Website Refresh",
-    description: "A polished digital presence for a service business that needed stronger trust, clearer messaging, and better conversion flow.",
-    tags: ["UI/UX", "Web Design", "Branding"],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=900",
-  },
-  {
-    name: "Growth-Focused Landing Page",
-    description: "A faster, more modern website setup designed to communicate value and support customer action.",
-    tags: ["Landing Page", "Strategy", "SEO"],
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=900",
-  },
-  {
-    name: "AI & Automation Web System",
-    description: "A smarter digital experience with automated support features, lead capture, and business process enhancements.",
-    tags: ["AI", "Automation", "UX"],
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=900",
+    name: "Perfect Page Freight Logistics",
+    description: "A responsive logistics and freight-forwarding website with clear service pages, a cargo volume calculator, and WhatsApp dispatch integration.",
+    tags: ["Logistics", "Responsive Web", "WhatsApp Integration"],
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=900",
+    url: "https://perfectpagefreight.com",
   },
 ];
 
@@ -85,16 +74,8 @@ const processSteps = [
 
 const testimonials = [
   {
-    quote: "TechKing Bingo understood our business goals and translated them into a clean, professional online presence that feels credible.",
-    note: "Business owner",
-  },
-  {
-    quote: "Their process was clear and collaborative, and the final website looked premium while still being easy to manage and update.",
-    note: "Startup founder",
-  },
-  {
-    quote: "We wanted more digital visibility and a stronger brand image. TechKing Bingo delivered a solution that helped us look more professional online.",
-    note: "Service brand",
+    quote: "TechKing Bingo delivered a polished logistics website that makes our services easy to understand and gives customers a direct way to request dispatch support.",
+    note: "Bernard Dodoo — Founder, Perfect Page Freight Logistics",
   },
 ];
 
@@ -145,7 +126,7 @@ export default function Home() {
                 playsInline
                 poster="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200"
               >
-                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+                <source src="/images/welcome.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
@@ -270,8 +251,8 @@ export default function Home() {
             <div className="absolute -left-6 top-8 h-24 w-24 rounded-full bg-primary/10 blur-2xl" />
             <div className="absolute -bottom-6 right-8 h-24 w-24 rounded-full bg-gold/20 blur-2xl" />
             <img
-              src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000"
-              alt="TechKing team working"
+              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1000"
+              alt="Developers collaborating in a modern technology workspace"
               className="relative h-[500px] w-full rounded-[32px] object-cover shadow-[0_25px_65px_rgba(23,24,29,0.15)]"
               referrerPolicy="no-referrer"
             />
@@ -378,10 +359,10 @@ export default function Home() {
 
           <div className="grid gap-8 lg:grid-cols-3">
             {projects.map((project, idx) => (
-              <div key={idx} className="group overflow-hidden rounded-[28px] border border-dark/5 bg-beige/30 shadow-[0_18px_40px_rgba(17,17,17,0.04)] transition hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(17,17,17,0.08)]">
+              <div key={idx} className="group overflow-hidden rounded-[28px] border border-dark/5 bg-beige/30 shadow-[0_18px_40px_rgba(17,17,17,0.04)] transition hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(17,17,17,0.08)] lg:col-start-2">
                 <img
                   src={project.image}
-                  alt={project.name}
+                  alt={`Perfect Page Freight Logistics freight and logistics operations`}
                   className="h-60 w-full object-cover transition duration-500 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
@@ -395,10 +376,10 @@ export default function Home() {
                   </div>
                   <h3 className="mt-5 text-2xl font-bold text-dark">{project.name}</h3>
                   <p className="mt-3 text-base leading-relaxed text-dark/65">{project.description}</p>
-                  <Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80">
-                    View Project
+                  <a href={project.url} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/15 transition hover:-translate-y-0.5">
+                    Visit Live Site
                     <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             ))}
@@ -482,13 +463,12 @@ export default function Home() {
 
           <div className="grid gap-8 md:grid-cols-3">
             {[
-              { name: "King-Bi Emmanuella", role: "CEO / Founder", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=900" },
-              { name: "Kelvin Dampson", role: "Web Developer", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=900" },
-              { name: "Kofi Amoah", role: "Graphics Designer", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=900" },
+              { name: "King-Bi Emmanuella", role: "CEO / Founder" },
+              { name: "Kelvin Dampson", role: "Web Developer" },
+              { name: "Kofi Amoah", role: "Graphics Designer" },
             ].map((person) => (
-              <div key={person.name} className="rounded-[28px] border border-dark/5 bg-beige/30 p-5 shadow-[0_12px_30px_rgba(17,17,17,0.04)]">
-                <img src={person.image} alt={person.name} className="h-72 w-full rounded-[24px] object-cover" referrerPolicy="no-referrer" />
-                <h3 className="mt-5 text-2xl font-bold text-dark">{person.name}</h3>
+              <div key={person.name} className="rounded-[28px] border border-dark/5 bg-beige/30 p-7 text-center shadow-[0_12px_30px_rgba(17,17,17,0.04)]">
+                <h3 className="text-2xl font-bold text-dark">{person.name}</h3>
                 <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-primary">{person.role}</p>
               </div>
             ))}

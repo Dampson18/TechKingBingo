@@ -8,6 +8,7 @@ import Shop from "./pages/Shop";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
+import Play from "./pages/Play";
 
 const siteUrl = "https://techkingbingo.com";
 
@@ -41,6 +42,10 @@ const pageMeta = {
     title: "Contact TechKing Bingo",
     description:
       "Get in touch with TechKing Bingo for website design, branding, SEO, and business growth services.",
+  },
+  "/play": {
+    title: "Tech Memory Game | TechKing Bingo",
+    description: "Play TechKing Bingo's interactive tech memory matching mini-game.",
   },
   "/admin": {
     title: "Admin | TechKing Bingo",
@@ -131,6 +136,7 @@ function AppShell() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/play" element={<Play />} />
           <Route path="/admin" element={<Admin />} />
         </Routes>
       </Layout>

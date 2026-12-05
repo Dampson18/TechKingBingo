@@ -37,6 +37,7 @@ export default function Footer() {
               <li><Link to="/services" className="hover:text-gold">Services</Link></li>
               <li><Link to="/shop" className="hover:text-gold">Packages</Link></li>
               <li><Link to="/booking" className="hover:text-gold">Book a Call</Link></li>
+              <li><Link to="/play" className="hover:text-gold">Tech Game</Link></li>
               <li><Link to="/about" className="hover:text-gold">About</Link></li>
             </ul>
           </div>

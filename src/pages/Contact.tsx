@@ -30,13 +30,30 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+
+    const form = new FormData(e.currentTarget);
+    const payload = {
+      name: String(form.get("name") ?? ""),
+      email: String(form.get("email") ?? ""),
+      phone: String(form.get("phone") ?? ""),
+      message: String(form.get("message") ?? ""),
+    };
+
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error("Inquiry could not be sent");
       setSent(true);
-    }, 1500);
+      e.currentTarget.reset();
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -196,15 +213,19 @@ export default function Contact() {
                 <h3 className="text-2xl font-serif font-bold mb-8">Send us a message</h3>
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-dark/40 uppercase tracking-widest ml-1">Full Name</label>
-                  <input required type="text" className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all" placeholder="John Doe" />
+                  <input name="name" required type="text" className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all" placeholder="John Doe" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-dark/40 uppercase tracking-widest ml-1">Email Address</label>
-                  <input required type="email" className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all" placeholder="john@example.com" />
+                  <input name="email" required type="email" className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all" placeholder="john@example.com" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-dark/40 uppercase tracking-widest ml-1">Phone Number</label>
+                  <input name="phone" type="tel" className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all" placeholder="059 000 0000" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-dark/40 uppercase tracking-widest ml-1">Message</label>
-                  <textarea required className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all h-32" placeholder="Tell us about your project or business goals"></textarea>
+                  <textarea name="message" required className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all h-32" placeholder="Tell us about your project or business goals"></textarea>
                 </div>
                 <button
                   type="submit"

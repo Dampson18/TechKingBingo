@@ -1,23 +1,26 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { Calendar, ShoppingBag, User, Phone, Clock, MapPin, Package, CheckCircle, Trash2, Loader2, ShieldCheck } from "lucide-react";
+import { Calendar, ShoppingBag, User, Phone, Clock, MapPin, Package, CheckCircle, Trash2, Loader2, ShieldCheck, MessageSquare, Download } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 
 export default function Admin() {
   const [bookings, setBookings] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
+  const [inquiries, setInquiries] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"bookings" | "orders">("bookings");
+  const [activeTab, setActiveTab] = useState<"bookings" | "orders" | "inquiries">("bookings");
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [bRes, oRes] = await Promise.all([
+        const [bRes, oRes, iRes] = await Promise.all([
           fetch("/api/bookings"),
-          fetch("/api/orders")
+          fetch("/api/orders"),
+          fetch("/api/inquiries")
         ]);
         setBookings(await bRes.json());
         setOrders(await oRes.json());
+        setInquiries(await iRes.json());
       } catch (err) {
         console.error("Failed to fetch admin data:", err);
       } finally {
@@ -70,6 +73,22 @@ export default function Admin() {
               <ShoppingBag className="w-4 h-4" />
               Orders ({orders.length})
             </button>
+            <button
+              onClick={() => setActiveTab("inquiries")}
+              className={cn(
+                "px-8 py-3 rounded-xl text-sm font-bold transition-all flex items-center gap-2",
+                activeTab === "inquiries" ? "bg-primary text-white shadow-lg shadow-primary/20" : "text-dark/40 hover:text-primary"
+              )}
+            >
+              <MessageSquare className="w-4 h-4" />
+              Inquiries ({inquiries.length})
+            </button>
+            <a
+              href="/api/admin/export"
+              className="ml-2 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-primary hover:bg-primary/5"
+            >
+              <Download className="w-4 h-4" /> Export CSV
+            </a>
           </div>
         </div>
 
@@ -79,7 +98,7 @@ export default function Admin() {
           animate={{ opacity: 1, y: 0 }}
           className="space-y-6"
         >
-          {activeTab === "bookings" ? (
+          {activeTab === "bookings" && (
             bookings.length === 0 ? (
               <div className="bg-white p-20 rounded-[40px] text-center border border-primary/5">
                 <Calendar className="w-16 h-16 text-dark/10 mx-auto mb-4" />
@@ -90,35 +109,24 @@ export default function Admin() {
                 {bookings.map((booking) => (
                   <div key={booking.id} className="bg-white p-8 rounded-3xl shadow-sm border border-primary/5 space-y-6">
                     <div className="flex justify-between items-start">
-                      <div className="bg-primary/10 p-3 rounded-xl text-primary">
-                        <Calendar className="w-6 h-6" />
-                      </div>
-                      <span className="text-[10px] font-bold text-dark/30 uppercase tracking-widest">
-                        {new Date(booking.createdAt).toLocaleDateString()}
-                      </span>
+                      <div className="bg-primary/10 p-3 rounded-xl text-primary"><Calendar className="w-6 h-6" /></div>
+                      <span className="text-[10px] font-bold text-dark/30 uppercase tracking-widest">{new Date(booking.createdAt).toLocaleDateString()}</span>
                     </div>
                     <div>
                       <h3 className="text-xl font-serif font-bold mb-1">{booking.service}</h3>
-                      <div className="flex items-center gap-2 text-primary font-bold text-sm">
-                        <Clock className="w-4 h-4" />
-                        {booking.date} at {booking.time}
-                      </div>
+                      <div className="flex items-center gap-2 text-primary font-bold text-sm"><Clock className="w-4 h-4" />{booking.date} at {booking.time}</div>
                     </div>
                     <div className="pt-6 border-t border-primary/5 space-y-3">
-                      <div className="flex items-center gap-3 text-sm">
-                        <User className="w-4 h-4 text-dark/40" />
-                        <span className="font-medium">{booking.name}</span>
-                      </div>
-                      <div className="flex items-center gap-3 text-sm">
-                        <Phone className="w-4 h-4 text-dark/40" />
-                        <span className="font-medium">{booking.phone}</span>
-                      </div>
+                      <div className="flex items-center gap-3 text-sm"><User className="w-4 h-4 text-dark/40" /><span className="font-medium">{booking.name}</span></div>
+                      <div className="flex items-center gap-3 text-sm"><Phone className="w-4 h-4 text-dark/40" /><span className="font-medium">{booking.phone}</span></div>
                     </div>
                   </div>
                 ))}
               </div>
             )
-          ) : (
+          )}
+
+          {activeTab === "orders" && (
             orders.length === 0 ? (
               <div className="bg-white p-20 rounded-[40px] text-center border border-primary/5">
                 <ShoppingBag className="w-16 h-16 text-dark/10 mx-auto mb-4" />
@@ -130,58 +138,46 @@ export default function Admin() {
                   <div key={order.id} className="bg-white p-8 rounded-3xl shadow-sm border border-primary/5 flex flex-col lg:flex-row gap-8">
                     <div className="lg:w-1/3 space-y-6">
                       <div className="flex justify-between items-start">
-                        <div className="bg-gold/10 p-3 rounded-xl text-gold">
-                          <Package className="w-6 h-6" />
-                        </div>
-                        <span className="text-[10px] font-bold text-dark/30 uppercase tracking-widest">
-                          {new Date(order.createdAt).toLocaleDateString()}
-                        </span>
+                        <div className="bg-gold/10 p-3 rounded-xl text-gold"><Package className="w-6 h-6" /></div>
+                        <span className="text-[10px] font-bold text-dark/30 uppercase tracking-widest">{new Date(order.createdAt).toLocaleDateString()}</span>
                       </div>
                       <div className="space-y-3">
-                        <div className="flex items-center gap-3 text-sm">
-                          <User className="w-4 h-4 text-dark/40" />
-                          <span className="font-bold">{order.customer.name}</span>
-                        </div>
-                        <div className="flex items-center gap-3 text-sm">
-                          <Phone className="w-4 h-4 text-dark/40" />
-                          <span>{order.customer.phone}</span>
-                        </div>
-                        <div className="flex items-start gap-3 text-sm">
-                          <MapPin className="w-4 h-4 text-dark/40 shrink-0 mt-1" />
-                          <span className="text-dark/60">{order.customer.address}</span>
-                        </div>
-                      </div>
-                      <div className="pt-4 border-t border-primary/5">
-                        <div className="flex justify-between items-center">
-                          <span className="text-xs font-bold text-dark/40 uppercase tracking-widest">Payment</span>
-                          <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase">
-                            {order.customer.payment}
-                          </span>
-                        </div>
+                        <div className="flex items-center gap-3 text-sm"><User className="w-4 h-4 text-dark/40" /><span className="font-bold">{order.customer.name}</span></div>
+                        <div className="flex items-center gap-3 text-sm"><Phone className="w-4 h-4 text-dark/40" /><span>{order.customer.phone}</span></div>
+                        <div className="flex items-start gap-3 text-sm"><MapPin className="w-4 h-4 text-dark/40 shrink-0 mt-1" /><span className="text-dark/60">{order.customer.address}</span></div>
                       </div>
                     </div>
-                    
                     <div className="lg:w-2/3 bg-beige/20 rounded-2xl p-6">
                       <h4 className="text-xs font-bold text-dark/40 uppercase tracking-widest mb-4">Order Items</h4>
                       <div className="space-y-4">
                         {order.items.map((item: any, idx: number) => (
                           <div key={idx} className="flex justify-between items-center text-sm">
-                            <div className="flex items-center gap-3">
-                              <span className="bg-white w-6 h-6 rounded-md flex items-center justify-center font-bold text-[10px] border border-primary/5">
-                                {item.quantity}x
-                              </span>
-                              <span className="font-medium">{item.product.name}</span>
-                            </div>
+                            <span className="font-medium">{item.quantity}x {item.product.name}</span>
                             <span className="font-bold">GHS {item.product.price * item.quantity}</span>
                           </div>
                         ))}
-                        <div className="pt-4 border-t border-primary/10 flex justify-between items-center">
-                          <span className="font-bold text-dark">Total Amount</span>
-                          <span className="text-xl font-bold text-primary">GHS {order.total}</span>
-                        </div>
+                        <div className="pt-4 border-t border-primary/10 flex justify-between items-center"><span className="font-bold">Total Amount</span><span className="text-xl font-bold text-primary">GHS {order.total}</span></div>
                       </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            )
+          )}
+
+          {activeTab === "inquiries" && (
+            inquiries.length === 0 ? (
+              <div className="bg-white p-20 rounded-[40px] text-center border border-primary/5"><MessageSquare className="w-16 h-16 text-dark/10 mx-auto mb-4" /><p className="text-dark/40 font-medium">No inquiries yet.</p></div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {inquiries.map((inquiry) => (
+                  <article key={inquiry.id} className="rounded-3xl border border-primary/5 bg-white p-7 shadow-sm">
+                    <div className="flex items-start justify-between gap-4"><div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><MessageSquare className="h-5 w-5" /></div><span className="text-[10px] font-bold uppercase tracking-widest text-dark/30">{new Date(inquiry.createdAt).toLocaleDateString()}</span></div>
+                    <h3 className="mt-5 text-xl font-serif font-bold text-dark">{inquiry.name}</h3>
+                    <div className="mt-3 space-y-2 text-sm text-dark/60"><p>{inquiry.email}</p>{inquiry.phone && <p>{inquiry.phone}</p>}</div>
+                    <p className="mt-5 rounded-2xl bg-beige/40 p-4 text-sm leading-relaxed text-dark/70">{inquiry.message}</p>
+                    <a href={`mailto:${inquiry.email}?subject=${encodeURIComponent("Re: Your TechKing Bingo inquiry")}`} className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white">Reply</a>
+                  </article>
                 ))}
               </div>
             )
