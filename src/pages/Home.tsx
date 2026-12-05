@@ -28,7 +28,7 @@ const services = [
   {
     title: "Custom Website Development",
     desc: "Corporate, e-commerce, portfolio, and business websites designed to create trust and support growth.",
-    image: "https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&q=80&w=900",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=900",
     link: "/services",
     icon: <MonitorSmartphone className="h-5 w-5" />,
   },
@@ -42,7 +42,7 @@ const services = [
   {
     title: "SEO & Growth Strategy",
     desc: "Technical improvements, visible positioning, and performance support that attract the right customers online.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=900",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=900",
     link: "/services",
     icon: <BarChart3 className="h-5 w-5" />,
   },
@@ -60,7 +60,7 @@ const projects = [
     name: "Perfect Page Freight Logistics",
     description: "A responsive logistics and freight-forwarding website with clear service pages, a cargo volume calculator, and WhatsApp dispatch integration.",
     tags: ["Logistics", "Responsive Web", "WhatsApp Integration"],
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=900",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=900",
     url: "https://perfectpagefreight.com",
   },
 ];
@@ -124,7 +124,7 @@ export default function Home() {
                 controls
                 autoPlay
                 playsInline
-                poster="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200"
+                poster="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1200"
               >
                 <source src="/images/welcome.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
@@ -199,7 +199,7 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-[32px] border border-primary/10 bg-white p-4 shadow-[0_30px_80px_rgba(22,22,22,0.12)]">
               <div className="overflow-hidden rounded-[24px]">
                 <img
-                  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1200"
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1200"
                   alt="TechKing Bingo workspace"
                   className="h-[540px] w-full object-cover"
                   referrerPolicy="no-referrer"
@@ -251,7 +251,7 @@ export default function Home() {
             <div className="absolute -left-6 top-8 h-24 w-24 rounded-full bg-primary/10 blur-2xl" />
             <div className="absolute -bottom-6 right-8 h-24 w-24 rounded-full bg-gold/20 blur-2xl" />
             <img
-              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=1000"
+              src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000"
               alt="Developers collaborating in a modern technology workspace"
               className="relative h-[500px] w-full rounded-[32px] object-cover shadow-[0_25px_65px_rgba(23,24,29,0.15)]"
               referrerPolicy="no-referrer"

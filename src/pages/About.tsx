@@ -38,7 +38,7 @@ export default function About() {
 		<div className="bg-white min-h-screen pb-24">
 			<section className="relative text-dark py-24 overflow-hidden border-b border-primary/5">
 				<img
-					src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1800"
+					src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1800"
 					alt="Technology team collaborating in an office"
 					className="absolute inset-0 w-full h-full object-cover brightness-90"
 				/>
@@ -82,7 +82,7 @@ export default function About() {
 					</div>
 					<div className="relative">
 						<img
-							src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800"
+							src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&q=80&w=800"
 							alt="Digital agency team working with laptops"
 							className="rounded-3xl shadow-2xl h-[480px] w-full object-cover"
 							referrerPolicy="no-referrer"

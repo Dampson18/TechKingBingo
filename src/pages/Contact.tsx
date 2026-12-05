@@ -60,7 +60,7 @@ export default function Contact() {
     <div className="bg-white min-h-screen pb-24">
       <section className="relative text-white py-24 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1800"
+          src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&q=80&w=1800"
           alt="Contact TechKing Bingo"
           className="absolute inset-0 w-full h-full object-cover brightness-75"
         />

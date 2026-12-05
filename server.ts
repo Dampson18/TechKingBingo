@@ -26,7 +26,25 @@ async function startServer() {
 
   app.use(express.json({ limit: "100kb" }));
 
-  app.get("/api/bookings", (_req, res) => res.json(getRecords().bookings));
+  const adminPassword = process.env.ADMIN_PASSWORD || "TechKing2026";
+  const adminSessions = new Set<string>();
+
+  app.post("/api/admin/login", (req, res) => {
+    if (String(req.body.password ?? "") !== adminPassword) {
+      return res.status(401).json({ error: "Incorrect password" });
+    }
+    const token = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+    adminSessions.add(token);
+    res.json({ token });
+  });
+
+  const requireAdmin = (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    const token = String(req.headers.authorization ?? "").replace(/^Bearer\s+/i, "");
+    if (!adminSessions.has(token)) return res.status(401).json({ error: "Admin authentication required" });
+    next();
+  };
+
+  app.get("/api/bookings", requireAdmin, (_req, res) => res.json(getRecords().bookings));
   app.post("/api/bookings", (req, res) => {
     const records = getRecords();
     const booking = { ...req.body, id: Date.now().toString(), createdAt: new Date().toISOString(), status: "new" };
@@ -35,7 +53,7 @@ async function startServer() {
     res.status(201).json(booking);
   });
 
-  app.get("/api/orders", (_req, res) => res.json(getRecords().orders));
+  app.get("/api/orders", requireAdmin, (_req, res) => res.json(getRecords().orders));
   app.post("/api/orders", (req, res) => {
     const records = getRecords();
     const order = { ...req.body, id: Date.now().toString(), createdAt: new Date().toISOString(), status: "new" };
@@ -44,7 +62,7 @@ async function startServer() {
     res.status(201).json(order);
   });
 
-  app.get("/api/inquiries", (_req, res) => res.json(getRecords().inquiries));
+  app.get("/api/inquiries", requireAdmin, (_req, res) => res.json(getRecords().inquiries));
   app.post("/api/inquiries", (req, res) => {
     const records = getRecords();
     const name = String(req.body.name ?? "").trim();
@@ -66,7 +84,7 @@ async function startServer() {
     res.status(201).json(inquiry);
   });
 
-  app.get("/api/admin/export", (_req, res) => {
+  app.get("/api/admin/export", requireAdmin, (_req, res) => {
     const records = getRecords();
     const rows = [
       ["Type", "ID", "Name", "Email", "Phone", "Created", "Status"],

@@ -7,33 +7,117 @@ export default function Admin() {
   const [bookings, setBookings] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
   const [inquiries, setInquiries] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
   const [activeTab, setActiveTab] = useState<"bookings" | "orders" | "inquiries">("bookings");
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const [bRes, oRes, iRes] = await Promise.all([
-          fetch("/api/bookings"),
-          fetch("/api/orders"),
-          fetch("/api/inquiries")
-        ]);
-        setBookings(await bRes.json());
-        setOrders(await oRes.json());
-        setInquiries(await iRes.json());
-      } catch (err) {
-        console.error("Failed to fetch admin data:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
+    const token = sessionStorage.getItem("techking-admin-token");
+    if (token) {
+      setAuthenticated(true);
+      loadData(token).catch(() => {
+        sessionStorage.removeItem("techking-admin-token");
+        setAuthenticated(false);
+      });
+    }
   }, []);
+
+  const login = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setLoading(true);
+    setLoginError("");
+
+    try {
+      const response = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (!response.ok) throw new Error("Incorrect password");
+      const { token } = await response.json();
+      sessionStorage.setItem("techking-admin-token", token);
+      setAuthenticated(true);
+      await loadData(token);
+    } catch (error) {
+      setLoginError(error instanceof Error ? error.message : "Unable to log in");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadData = async (token: string) => {
+    setLoading(true);
+    try {
+      const headers = { Authorization: `Bearer ${token}` };
+      const [bRes, oRes, iRes] = await Promise.all([
+        fetch("/api/bookings", { headers }),
+        fetch("/api/orders", { headers }),
+        fetch("/api/inquiries", { headers }),
+      ]);
+      setBookings(await bRes.json());
+      setOrders(await oRes.json());
+      setInquiries(await iRes.json());
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const exportCsv = async () => {
+    const token = sessionStorage.getItem("techking-admin-token");
+    if (!token) return;
+    const response = await fetch("/api/admin/export", { headers: { Authorization: `Bearer ${token}` } });
+    if (!response.ok) return;
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "techking-admin-export.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const logout = () => {
+    sessionStorage.removeItem("techking-admin-token");
+    setAuthenticated(false);
+  };
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-primary animate-spin" />
+      </div>
+    );
+  }
+
+  if (!authenticated) {
+    return (
+      <div className="bg-beige/20 min-h-screen flex items-center justify-center">
+        <div className="bg-white p-8 rounded-3xl shadow-md w-full max-w-sm">
+          <h2 className="text-2xl font-serif font-bold mb-4 text-center">Admin Login</h2>
+          {loginError && <p className="text-red-500 text-sm mb-4 text-center">{loginError}</p>}
+          <form onSubmit={login} className="space-y-4">
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-dark/70 mb-1">Password</label>
+              <input
+                type="password"
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="w-full p-3 rounded-xl border border-primary/10 focus:ring-2 focus:ring-primary/50 focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full bg-primary text-white rounded-xl px-5 py-3 font-bold transition-all hover:bg-primary/90 flex items-center justify-center gap-2"
+            >
+              <ShieldCheck className="w-5 h-5 animate-spin" />
+              {loading ? "Logging in..." : "Log in"}
+            </button>
+          </form>
+        </div>
       </div>
     );
   }
@@ -83,12 +167,16 @@ export default function Admin() {
               <MessageSquare className="w-4 h-4" />
               Inquiries ({inquiries.length})
             </button>
-            <a
-              href="/api/admin/export"
+            <button
+              type="button"
+              onClick={exportCsv}
               className="ml-2 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-primary hover:bg-primary/5"
             >
               <Download className="w-4 h-4" /> Export CSV
-            </a>
+            </button>
+            <button type="button" onClick={logout} className="rounded-xl px-4 py-3 text-sm font-bold text-dark/50 hover:bg-dark/5">
+              Log out
+            </button>
           </div>
         </div>
 
