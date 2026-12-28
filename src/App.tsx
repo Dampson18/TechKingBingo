@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
+import Home from "./pages/HomeEditorial";
 import Services from "./pages/Services";
 import Booking from "./pages/Booking";
 import Shop from "./pages/Shop";

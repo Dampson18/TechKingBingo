@@ -37,9 +37,9 @@ export default function Admin() {
       });
       if (!response.ok) throw new Error("Incorrect password");
       const { token } = await response.json();
+      await loadData(token);
       sessionStorage.setItem("techking-admin-token", token);
       setAuthenticated(true);
-      await loadData(token);
     } catch (error) {
       setLoginError(error instanceof Error ? error.message : "Unable to log in");
     } finally {
@@ -56,6 +56,9 @@ export default function Admin() {
         fetch("/api/orders", { headers }),
         fetch("/api/inquiries", { headers }),
       ]);
+      if (![bRes, oRes, iRes].every((response) => response.ok)) {
+        throw new Error("Could not load admin records. Check your database configuration and sign in again.");
+      }
       setBookings(await bRes.json());
       setOrders(await oRes.json());
       setInquiries(await iRes.json());

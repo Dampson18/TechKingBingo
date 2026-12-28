@@ -29,12 +29,15 @@ const contactLinks = {
 export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
-    const form = new FormData(e.currentTarget);
+    const formElement = e.currentTarget;
+    const form = new FormData(formElement);
     const payload = {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
@@ -48,9 +51,14 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error("Inquiry could not be sent");
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.error || "Your message could not be sent. Please try again.");
+      }
+      formElement.reset();
       setSent(true);
-      e.currentTarget.reset();
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Your message could not be sent. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -211,6 +219,7 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <h3 className="text-2xl font-serif font-bold mb-8">Send us a message</h3>
+                {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm font-medium text-red-700">{error}</p>}
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-dark/40 uppercase tracking-widest ml-1">Full Name</label>
                   <input name="name" required type="text" className="w-full p-4 bg-beige/20 border-2 border-primary/5 rounded-2xl focus:border-primary focus:outline-none transition-all" placeholder="John Doe" />

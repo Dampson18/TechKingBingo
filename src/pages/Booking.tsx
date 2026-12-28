@@ -32,6 +32,7 @@ const emailAddress = "techkingbingo@gmail.com";
 export default function Booking() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     service: "",
     date: "",
@@ -44,6 +45,7 @@ export default function Booking() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     const bookingMessage = [
       "Hello TechKing Bingo,",
@@ -63,21 +65,16 @@ export default function Booking() {
         body: JSON.stringify(formData),
       });
 
-      if (res.ok) {
-        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(bookingMessage)}`;
-        const emailSubject = encodeURIComponent(`Booking Request: ${formData.service}`);
-        const emailBody = encodeURIComponent(`${bookingMessage}\n\nKind regards,\n${formData.name}`);
-        const emailUrl = `mailto:${emailAddress}?subject=${emailSubject}&body=${emailBody}`;
-
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-        setTimeout(() => {
-          window.location.href = emailUrl;
-        }, 300);
-
-        setSuccess(true);
+      if (!res.ok) {
+        const result = await res.json().catch(() => ({}));
+        throw new Error(result.error || "Your booking request could not be saved. Please try again.");
       }
-    } catch (err) {
-      console.error("Booking failed:", err);
+
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(bookingMessage)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      setSuccess(true);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Your booking request could not be saved. Please try again.");
       setSuccess(false);
     } finally {
       setLoading(false);
@@ -253,6 +250,7 @@ export default function Booking() {
                       Next Step <ArrowRight className="w-5 h-5" />
                     </button>
                   </div>
+                  {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm font-medium text-red-700">{error}</p>}
                 </motion.div>
               )}
 

@@ -13,7 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={`min-h-screen flex flex-col ${pathname === "/" ? "home-layout" : ""}`}>
       <Navbar />
       <main className="flex-grow pt-20">
         <motion.div
@@ -28,7 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <Footer />
       <Chatbot />
 
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-primary/10 px-4 py-3 z-40 flex justify-between items-center shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+      <div className="home-mobile-bar md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-primary/10 px-4 py-3 z-40 flex justify-between items-center shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
         <a href="tel:+233592998435" className="flex flex-col items-center gap-1 text-primary">
           <div className="p-2 bg-primary/10 rounded-full">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
